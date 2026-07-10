@@ -75,20 +75,37 @@
   // Static sections already in the DOM on first paint
   initScrollReveal();
 
-  // Form submission placeholder
+  // Netlify Forms — bid request
   const form = document.querySelector('.contact-form');
+
   if (form) {
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const btn = form.querySelector('[type="submit"]');
-      const originalText = btn.textContent;
-      btn.textContent = 'Request Sent';
-      btn.disabled = true;
-      setTimeout(() => {
-        btn.textContent = originalText;
-        btn.disabled = false;
-        form.reset();
-      }, 2500);
+
+      const submitBtn = form.querySelector('[type="submit"]');
+      submitBtn.disabled = true;
+
+      try {
+        const response = await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams(new FormData(form)).toString(),
+        });
+
+        if (!response.ok) {
+          throw new Error('Form submission failed');
+        }
+
+        const confirmation = document.createElement('div');
+        confirmation.className = 'form-confirmation';
+        confirmation.innerHTML =
+          '<p class="form-confirmation__message">Request received — we\'ll be in touch shortly.</p>';
+        form.replaceWith(confirmation);
+      } catch (error) {
+        console.error(error);
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Try Again';
+      }
     });
   }
 })();

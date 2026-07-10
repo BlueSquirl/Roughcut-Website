@@ -60,62 +60,6 @@
       </div>
     </section>
 
-    <!-- Underground Cross-Section Divider -->
-    <div class="cross-section" role="img" aria-label="Underground utility cross-section diagram showing buried pipes at various depths">
-      <svg class="cross-section__svg" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-        <!-- Sky / surface -->
-        <rect width="1200" height="200" fill="#E8E6E1"/>
-        <rect y="0" width="1200" height="48" fill="#F2F0EB"/>
-        <!-- Ground surface -->
-        <rect y="48" width="1200" height="4" fill="#4A4F54"/>
-        <!-- Soil layers -->
-        <rect y="52" width="1200" height="40" fill="#DDDAD4"/>
-        <rect y="92" width="1200" height="40" fill="#D0CDC6"/>
-        <rect y="132" width="1200" height="68" fill="#C4C1BA"/>
-
-        <!-- Depth markers -->
-        <g class="depth-markers" fill="#4A4F54" font-family="Inter, sans-serif" font-size="10">
-          <line x1="60" y1="52" x2="60" y2="180" stroke="#4A4F54" stroke-width="1" stroke-dasharray="4 4"/>
-          <text x="68" y="70" fill="#1A1D1F" opacity="0.7">0′</text>
-          <text x="68" y="100" fill="#1A1D1F" opacity="0.6">4′</text>
-          <text x="68" y="130" fill="#1A1D1F" opacity="0.6">8′</text>
-          <text x="68" y="160" fill="#1A1D1F" opacity="0.55">12′</text>
-          <text x="68" y="190" fill="#1A1D1F" opacity="0.5">16′</text>
-        </g>
-
-        <!-- Shallow conduit -->
-        <g transform="translate(200, 72)">
-          <rect x="0" y="0" width="180" height="12" rx="6" fill="none" stroke="#4A4F54" stroke-width="1.5"/>
-          <rect x="10" y="3" width="160" height="6" rx="3" fill="#D4622A" opacity="0.75"/>
-          <text x="90" y="28" text-anchor="middle" fill="#4A4F54" font-family="Inter, sans-serif" font-size="9" opacity="0.75">ELECTRICAL DUCT BANK — 3′</text>
-        </g>
-
-        <!-- Water main -->
-        <g transform="translate(450, 100)">
-          <rect x="0" y="0" width="200" height="16" rx="8" fill="none" stroke="#4A4F54" stroke-width="1.5"/>
-          <rect x="8" y="4" width="184" height="8" rx="4" fill="#4A4F54" opacity="0.25"/>
-          <text x="100" y="34" text-anchor="middle" fill="#4A4F54" font-family="Inter, sans-serif" font-size="9" opacity="0.75">WATER MAIN — 6′</text>
-        </g>
-
-        <!-- Gas line -->
-        <g transform="translate(720, 118)">
-          <rect x="0" y="0" width="160" height="10" rx="5" fill="#D4622A" opacity="0.85"/>
-          <text x="80" y="28" text-anchor="middle" fill="#4A4F54" font-family="Inter, sans-serif" font-size="9" opacity="0.75">GAS LINE — 9′</text>
-        </g>
-
-        <!-- Deep sewer -->
-        <g transform="translate(950, 148)">
-          <circle cx="50" cy="10" r="14" fill="none" stroke="#4A4F54" stroke-width="1.5"/>
-          <circle cx="50" cy="10" r="10" fill="#4A4F54" opacity="0.15"/>
-          <text x="50" y="38" text-anchor="middle" fill="#4A4F54" font-family="Inter, sans-serif" font-size="9" opacity="0.75">SANITARY SEWER — 14′</text>
-        </g>
-
-        <!-- HDD bore path -->
-        <path d="M100 160 Q300 80 500 110 T900 130 T1100 100" fill="none" stroke="#D4622A" stroke-width="2" stroke-dasharray="6 4" opacity="0.75"/>
-        <text x="600" y="175" text-anchor="middle" fill="#D4622A" font-family="Inter, sans-serif" font-size="9" opacity="0.85">HDD BORE PATH</text>
-      </svg>
-    </div>
-
     <!-- Projects -->
     <section class="section section--dark" id="projects" aria-labelledby="projects-heading">
       <div class="container">
@@ -200,7 +144,19 @@
           <h2 id="contact-heading" class="section__title">Request a Bid</h2>
         </header>
         <div class="contact-grid reveal">
-          <form class="contact-form" action="#" method="post" novalidate>
+          <form
+            class="contact-form"
+            name="bid-request"
+            method="POST"
+            action="/"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+            novalidate
+          >
+            <input type="hidden" name="form-name" value="bid-request">
+            <p class="form-honeypot" aria-hidden="true">
+              <label>Don't fill this out if you're human: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+            </p>
             <div class="form-group">
               <label for="name" class="form-label">Name</label>
               <input type="text" id="name" name="name" class="form-input" required autocomplete="name">
