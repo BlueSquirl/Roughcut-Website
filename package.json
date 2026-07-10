@@ -1,0 +1,11 @@
+{
+  "name": "roughcut-website",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build-content.js",
+    "dev": "npm run build && npx serve ."
+  },
+  "devDependencies": {
+    "js-yaml": "^4.1.0"
+  }
+}

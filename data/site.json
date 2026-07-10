@@ -1,0 +1,151 @@
+{
+  "hero": {
+    "eyebrow": "Underground Utility Construction",
+    "headline": "Built Below.\nBuilt to Last.\n",
+    "subheadline": "Heavy civil trenching, HDD, and pipeline installation for power plants, oil & gas facilities, and industrial sites.",
+    "cta_text": "Request a Bid"
+  },
+  "services": [
+    {
+      "order": 1,
+      "title": "Trenching & Excavation",
+      "icon": "trenching",
+      "description": "Deep trench excavation, shoring, and backfill for utility corridors in high-risk industrial environments.",
+      "slug": "trenching-excavation"
+    },
+    {
+      "order": 2,
+      "title": "Directional Boring / HDD",
+      "icon": "hdd",
+      "description": "Horizontal directional drilling for crossings under roadways, rail lines, and active plant infrastructure.",
+      "slug": "directional-boring-hdd"
+    },
+    {
+      "order": 3,
+      "title": "Pipeline Installation",
+      "icon": "pipeline",
+      "description": "Steel, HDPE, and composite pipeline installation with pressure testing and commissioning support.",
+      "slug": "pipeline-installation"
+    },
+    {
+      "order": 4,
+      "title": "Site Utilities",
+      "icon": "utilities",
+      "description": "Water, sewer, storm drain, and electrical duct bank installation for greenfield and brownfield sites.",
+      "slug": "site-utilities"
+    },
+    {
+      "order": 5,
+      "title": "Tie-Ins & Connections",
+      "icon": "tie-ins",
+      "description": "Live-line tie-ins, hot taps, and facility connections with full isolation and safety planning.",
+      "slug": "tie-ins-connections"
+    },
+    {
+      "order": 6,
+      "title": "Emergency Response",
+      "icon": "emergency",
+      "description": "24/7 rapid mobilization for line breaks, sinkholes, and unplanned utility failures at industrial facilities.",
+      "slug": "emergency-response"
+    }
+  ],
+  "projects": [
+    {
+      "order": 1,
+      "client_name": "Client Name",
+      "title": "Gulf Coast Refinery Tie-In",
+      "contract_value": "$4.2M Contract",
+      "scope": "12,000 LF of 16″ steel pipeline with live-line connections inside an active refinery unit.",
+      "media_type": "photo",
+      "image": "",
+      "slug": "gulf-coast-refinery-tie-in"
+    },
+    {
+      "order": 2,
+      "client_name": "Client Name",
+      "title": "Midwest Power Plant HDD Crossing",
+      "contract_value": "$2.8M Contract",
+      "scope": "1,800 LF directional bore beneath rail corridor connecting new cooling water intake.",
+      "media_type": "video",
+      "image": "",
+      "slug": "midwest-power-plant-hdd"
+    },
+    {
+      "order": 3,
+      "client_name": "Client Name",
+      "title": "Permian Basin Gathering System",
+      "contract_value": "$6.1M Contract",
+      "scope": "28 miles of HDPE gathering lines with 14 valve stations across three pad sites.",
+      "media_type": "photo",
+      "image": "",
+      "slug": "permian-basin-gathering"
+    },
+    {
+      "order": 4,
+      "client_name": "Client Name",
+      "title": "Chemical Plant Site Utilities",
+      "contract_value": "$1.9M Contract",
+      "scope": "Full site utility package — storm, sanitary, process water, and electrical duct banks.",
+      "media_type": "photo",
+      "image": "",
+      "slug": "chemical-plant-utilities"
+    },
+    {
+      "order": 5,
+      "client_name": "Client Name",
+      "title": "LNG Terminal Emergency Repair",
+      "contract_value": "$890K Contract",
+      "scope": "Emergency mobilization and repair of a failed 24″ firewater main within 72 hours.",
+      "media_type": "video",
+      "image": "",
+      "slug": "lng-terminal-emergency"
+    },
+    {
+      "order": 6,
+      "client_name": "Client Name",
+      "title": "Northeast Cogeneration Expansion",
+      "contract_value": "$3.5M Contract",
+      "scope": "Deep trench excavation and steam condensate return piping for 200 MW expansion.",
+      "media_type": "photo",
+      "image": "",
+      "slug": "northeast-cogeneration"
+    }
+  ],
+  "trust": {
+    "license_number": "State License #XXXXXX",
+    "bonding_amount": "$5M Aggregate",
+    "insured_detail": "GL / WC / Auto",
+    "osha_detail": "VPP Participant",
+    "emr": "0.62",
+    "trir": "0.48",
+    "safe_man_hours": "1.2M+"
+  },
+  "about": {
+    "story": "Founded by field operators who spent decades in the trenches — literally — RoughCut was built on one principle: underground work demands precision, accountability, and zero shortcuts.\n\nWe specialize in complex utility construction for power generation, oil & gas processing, and heavy industrial facilities where downtime is measured in millions. Our crews are trained for confined-space entry, hot work, and live-plant environments.\n\nFrom pre-construction planning through final tie-in, RoughCut delivers scope on schedule and on budget — because the work below ground has to be right the first time.\n",
+    "leadership": [
+      {
+        "name": "[Name Placeholder]",
+        "role": "President & CEO",
+        "photo": ""
+      },
+      {
+        "name": "[Name Placeholder]",
+        "role": "VP of Operations",
+        "photo": ""
+      },
+      {
+        "name": "[Name Placeholder]",
+        "role": "Director of Safety",
+        "photo": ""
+      }
+    ]
+  },
+  "contact": {
+    "phone": "(555) 123-4567",
+    "phone_raw": "+15551234567",
+    "address_line1": "1200 Industrial Parkway",
+    "address_line2": "Houston, TX 77001",
+    "address_single_line": "1200 Industrial Parkway, Houston, TX 77001",
+    "hours": "Mon–Fri: 7:00 AM – 5:00 PM\nEmergency: 24/7\n"
+  }
+}

@@ -1,0 +1,128 @@
+# Decap CMS setup for RoughCut (Netlify)
+#
+# 1. Deploy this site to Netlify and connect your Git repository.
+# 2. In the Netlify dashboard: Site settings > Identity > Enable Identity.
+# 3. Under Identity > Registration, choose "Invite only" (recommended).
+# 4. Site settings > Identity > Services > Git Gateway > Enable Git Gateway.
+# 5. Invite editors: Identity tab > Invite users.
+# 6. Visit https://YOUR-SITE.netlify.app/admin and log in to edit content.
+#
+# Local editing (optional): run `npx decap-server` in one terminal and
+# `npm run dev` in another, with local_backend enabled below.
+
+backend:
+  name: git-gateway
+  branch: main
+
+# Uncomment for local CMS development with `npx decap-server`
+# local_backend: true
+
+media_folder: static/images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: hero
+    label: Hero
+    files:
+      - name: hero
+        label: Hero Section
+        file: content/hero.yml
+        fields:
+          - { label: Eyebrow, name: eyebrow, widget: string }
+          - { label: Headline, name: headline, widget: text, hint: "Use a new line for a line break in the headline." }
+          - { label: Subheadline, name: subheadline, widget: text }
+          - { label: CTA Button Text, name: cta_text, widget: string }
+
+  - name: services
+    label: Services
+    label_singular: Service
+    folder: content/services
+    create: true
+    slug: "{{title}}"
+    extension: yml
+    format: yaml
+    identifier_field: title
+    summary: "{{order}}. {{title}}"
+    fields:
+      - { label: Sort Order, name: order, widget: number, value_type: int, min: 1 }
+      - { label: Title, name: title, widget: string }
+      - label: Icon
+        name: icon
+        widget: select
+        options:
+          - { label: Trenching & Excavation, value: trenching }
+          - { label: Directional Boring / HDD, value: hdd }
+          - { label: Pipeline Installation, value: pipeline }
+          - { label: Site Utilities, value: utilities }
+          - { label: Tie-Ins & Connections, value: tie-ins }
+          - { label: Emergency Response, value: emergency }
+      - { label: Description, name: description, widget: text }
+
+  - name: projects
+    label: Projects
+    label_singular: Project
+    folder: content/projects
+    create: true
+    slug: "{{title}}"
+    extension: yml
+    format: yaml
+    identifier_field: title
+    summary: "{{order}}. {{title}}"
+    fields:
+      - { label: Sort Order, name: order, widget: number, value_type: int, min: 1 }
+      - { label: Client Name, name: client_name, widget: string }
+      - { label: Project Title, name: title, widget: string }
+      - { label: Contract Value, name: contract_value, widget: string, hint: "e.g. $4.2M Contract" }
+      - { label: Scope Description, name: scope, widget: text }
+      - label: Media Type
+        name: media_type
+        widget: select
+        options:
+          - { label: Photo Placeholder, value: photo }
+          - { label: Video Placeholder, value: video }
+      - { label: Project Image, name: image, widget: image, required: false, hint: "Optional. Leave empty to show the photo/video placeholder." }
+
+  - name: trust
+    label: Trust Bar
+    files:
+      - name: trust
+        label: Trust Bar Stats
+        file: content/trust.yml
+        fields:
+          - { label: License Number, name: license_number, widget: string, hint: "e.g. State License #XXXXXX" }
+          - { label: Bonding Amount, name: bonding_amount, widget: string, hint: "e.g. $5M Aggregate" }
+          - { label: Insured Detail, name: insured_detail, widget: string, hint: "e.g. GL / WC / Auto" }
+          - { label: OSHA Detail, name: osha_detail, widget: string, hint: "e.g. VPP Participant" }
+          - { label: EMR, name: emr, widget: string }
+          - { label: TRIR, name: trir, widget: string }
+          - { label: Safe Man-Hours, name: safe_man_hours, widget: string }
+
+  - name: about
+    label: About
+    files:
+      - name: about
+        label: About Section
+        file: content/about.yml
+        fields:
+          - { label: Company Story, name: story, widget: markdown }
+          - label: Leadership
+            name: leadership
+            widget: list
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: Role, name: role, widget: string }
+              - { label: Photo, name: photo, widget: image, required: false, hint: "Optional. Leave empty to show the PHOTO placeholder." }
+
+  - name: contact
+    label: Contact Info
+    files:
+      - name: contact
+        label: Contact Details
+        file: content/contact.yml
+        fields:
+          - { label: Phone (display), name: phone, widget: string, hint: "e.g. (555) 123-4567" }
+          - { label: Phone (tel link), name: phone_raw, widget: string, hint: "e.g. +15551234567" }
+          - { label: Address Line 1, name: address_line1, widget: string }
+          - { label: Address Line 2, name: address_line2, widget: string }
+          - { label: Address (single line), name: address_single_line, widget: string, hint: "Used in the footer." }
+          - { label: Hours, name: hours, widget: text, hint: "Use a new line for line breaks." }

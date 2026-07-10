@@ -1,0 +1,8 @@
+phone: "(555) 123-4567"
+phone_raw: "+15551234567"
+address_line1: "1200 Industrial Parkway"
+address_line2: "Houston, TX 77001"
+address_single_line: "1200 Industrial Parkway, Houston, TX 77001"
+hours: |
+  Mon–Fri: 7:00 AM – 5:00 PM
+  Emergency: 24/7
